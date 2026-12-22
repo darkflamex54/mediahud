@@ -38,7 +38,7 @@ public final class MediaHud implements ClientModInitializer {
             while (previous.consumeClick()) bridge.send("prev");
         });
 
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, id("card"), MediaHud::drawHud);
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, id("card"), (graphics, delta) -> drawHud(graphics));
     }
 
     private static void drawHud(GuiGraphicsExtractor graphics) {
@@ -51,7 +51,7 @@ public final class MediaHud implements ClientModInitializer {
 
     private static KeyMapping key(String name, int code, KeyMapping.Category category) {
         return KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.mediahud." + name, InputConstants.Type.KEYBOARD, code, category));
+                new KeyMapping("key.mediahud." + name, InputConstants.Type.KEYSYM, code, category));
     }
 
     private static Identifier id(String path) {

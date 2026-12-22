@@ -89,7 +89,7 @@ public final class SettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         // The card goes first so the buttons stay readable on top of it.
         Track t = MediaHud.bridge.track();
         if (t == null) {
@@ -99,7 +99,7 @@ public final class SettingsScreen extends Screen {
         } else {
             MediaHud.renderer.draw(graphics, MediaHud.config, t, MediaHud.bridge.art(), MediaHud.lyrics);
         }
-        super.extractRenderState(graphics);
+        super.extractRenderState(graphics, mouseX, mouseY, delta);
         String heading = moving ? "Drag the card where you want it" : "Media HUD settings";
         graphics.centeredText(this.font, heading, this.width / 2, 9, 0xFFFFFFFF);
         String problem = MediaHud.bridge.problem();

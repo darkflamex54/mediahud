@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "mediahud",
+  "version": "${version}",
+  "name": "Media HUD",
+  "description": "Shows the media playing on your PC, with synced lyrics.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.mediahud.MediaHud"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

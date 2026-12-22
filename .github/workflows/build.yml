@@ -17,3 +17,9 @@ jobs:
         with:
           name: mediahud-jar
           path: build/libs/*.jar
+  test-windows-helper:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tests/bridge.ps1
+        shell: powershell

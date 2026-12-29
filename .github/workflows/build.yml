@@ -1,7 +1,7 @@
 name: Build mod
 on: [push, workflow_dispatch]
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,14 +16,6 @@ jobs:
         with: { name: darkflame-jar, path: 'build/libs/*.jar' }
       - name: Start the game and test it
         run: xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest
-      - name: Save screenshots
-        if: always()
-        run: |
-          mkdir -p /tmp/shots
-          find . -path '*screenshots*' -name '*.png' -exec cp {} /tmp/shots/ \;
-          [ -n "$(ls /tmp/shots)" ] || exit 0
-          cd /tmp/shots && git init -q && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm screenshots
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/ci-screenshots
   test-windows-helper:
     runs-on: windows-latest
     steps:

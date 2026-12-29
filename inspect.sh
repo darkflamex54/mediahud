@@ -2,10 +2,15 @@ set -e
 CP=$(gradle -q -I inspect.gradle printClasspath | sed -n 's/^CP://p' | paste -sd:)
 JAR=$(echo "$CP" | tr : '\n' | grep -i minecraft | grep -E '\.jar$' | while read j; do unzip -l "$j" | grep -q 'net/minecraft/client/multiplayer/ClientLevel.class' && echo "$j" && break; done)
 echo "JAR=$JAR"
-unzip -l "$JAR" | grep -oE 'net/minecraft/[^ ]*(Clock|Weather|Timeline)[^ $]*\.class'
-for c in $(unzip -l "$JAR" | grep -oE 'net/minecraft/[^ ]*(ClockManager|WeatherEffectRenderer|WorldClock)[^ $]*\.class' | sed 's/\.class//;s#/#.#g') net.minecraft.client.multiplayer.ClientLevel net.minecraft.world.level.Level; do
-  echo "=== $c"
-  javap -p -cp "$CP" $c | grep -iE 'class |interface |clock|time|rain|thunder|weather|tick'
+for c in net.minecraft.client.renderer.entity.player.AvatarRenderer net.minecraft.client.renderer.entity.LivingEntityRenderer; do
+  echo "=== $c"; javap -p -cp "$CP" $c | grep -E 'class |extractRenderState|scale|submit|NameTag|Name'
 done
-echo "=== bytecode: who reads rain level"
-javap -c -p -cp "$CP" net.minecraft.client.renderer.WeatherEffectRenderer | grep -E '^  [a-z].*\(|RainLevel|ThunderLevel|Precipitation' | head -40
+for c in net.minecraft.client.renderer.entity.state.EntityRenderState net.minecraft.client.renderer.entity.state.LivingEntityRenderState net.minecraft.client.renderer.entity.state.AvatarRenderState; do
+  echo "=== $c"; javap -p -cp "$CP" $c | grep -E 'class |scale|Scale|nameTag|boundingBox|shadow'
+done
+echo "=== extract"
+javap -c -p -cp "$CP" net.minecraft.client.renderer.entity.LivingEntityRenderer | grep -A140 'public void extractRenderState(T, S, float)' | grep -E 'scale|Scale'
+echo "=== inventory preview"
+javap -c -p -cp "$CP" net.minecraft.client.gui.screens.inventory.InventoryScreen | grep -E 'static|extractEntityInInventory|scale|boundingBox' | head -30
+echo "=== slider"
+javap -p -cp "$CP" net.minecraft.client.gui.components.AbstractSliderButton net.minecraft.client.gui.components.AbstractWidget

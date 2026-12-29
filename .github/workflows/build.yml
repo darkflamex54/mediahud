@@ -1,22 +1,29 @@
 name: Build mod
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.8.0'
-      - run: gradle build --stacktrace
+        with: { gradle-version: '9.8.0' }
+      - run: gradle build -x runGameTest -x runClientGameTest --stacktrace
       - uses: actions/upload-artifact@v4
-        with:
-          name: mediahud-jar
-          path: build/libs/*.jar
+        with: { name: darkflame-jar, path: 'build/libs/*.jar' }
+      - name: Start the game and test it
+        run: xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest
+      - name: Save screenshots
+        if: always()
+        run: |
+          mkdir -p /tmp/shots
+          find . -path '*screenshots*' -name '*.png' -exec cp {} /tmp/shots/ \;
+          [ -n "$(ls /tmp/shots)" ] || exit 0
+          cd /tmp/shots && git init -q && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm screenshots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/ci-screenshots
   test-windows-helper:
     runs-on: windows-latest
     steps:

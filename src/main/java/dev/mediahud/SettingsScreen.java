@@ -141,7 +141,7 @@ public final class SettingsScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(null);
+        minecraft.gui.setScreen(new dev.darkflame.MenuScreen());
     }
 
     @Override

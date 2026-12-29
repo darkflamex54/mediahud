@@ -1,14 +1,12 @@
-# Media HUD (Fabric, Minecraft 26.2, Windows 10/11)
+# Darkflame (Fabric, Minecraft 26.2)
 
-## Get the jar
-Open the Actions tab, pick the latest green "Build mod" run, and download `mediahud-jar`. Unzip it to get the .jar.
+Press **M** in game for the menu.
+
+- **Media Player** (Windows only): shows what is playing, with synced lyrics from lrclib.net.
+- **Time & Weather**: changes what your game shows. The server is not affected.
 
 ## Install
-1. Run the Fabric installer for Minecraft 26.2.
-2. Put Fabric API (for 26.2) and the Media HUD jar in `%appdata%\.minecraft\mods`.
+Download `darkflame-jar` from the latest green run in the Actions tab. Put the jar and Fabric API for 26.2 in `%appdata%\.minecraft\mods`, and remove the old mediahud jar.
 
-## Use
-- Press M in game for settings. "Move card" lets you drag it.
-- Play/pause, next and previous keys can be set under Controls.
-- Lyrics come from lrclib.net, which receives the song title and artist.
-- The mod runs a small PowerShell script to ask Windows what is playing.
+## Adding a feature
+Implement `dev.darkflame.Module` and add it to the list in `Darkflame.MODULES`.

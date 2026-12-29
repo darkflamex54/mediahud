@@ -1,15 +1,22 @@
 {
   "schemaVersion": 1,
-  "id": "mediahud",
+  "id": "darkflame",
   "version": "${version}",
-  "name": "Media HUD",
-  "description": "Shows the media playing on your PC, with synced lyrics.",
+  "name": "Darkflame",
+  "description": "Media player with lyrics, plus client-side time and weather.",
   "environment": "client",
-  "entrypoints": { "client": ["dev.mediahud.MediaHud"] },
+  "entrypoints": {
+    "client": [
+      "dev.darkflame.Darkflame"
+    ]
+  },
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "~26.2",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    "darkflame.mixins.json"
+  ]
 }

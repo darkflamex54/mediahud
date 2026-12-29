@@ -3,7 +3,6 @@ package dev.mediahud;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.mediahud.core.LyricsService;
 import dev.mediahud.core.Track;
-import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -12,7 +11,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
-public final class MediaHud implements ClientModInitializer {
+public final class MediaHud implements dev.darkflame.Module {
     static Config config;
     static final MediaBridge bridge = new MediaBridge();
     static final LyricsService lyrics = new LyricsService();
@@ -20,19 +19,27 @@ public final class MediaHud implements ClientModInitializer {
     private static boolean settingsOpen;
 
     @Override
-    public void onInitializeClient() {
+    public String name() {
+        return "Media Player";
+    }
+
+    @Override
+    public net.minecraft.client.gui.screens.Screen settingsScreen() {
+        return new SettingsScreen();
+    }
+
+    @Override
+    public void init() {
         config = Config.load();
         bridge.start(Config.SOURCES[config.source]);
 
-        KeyMapping.Category category = KeyMapping.Category.register(id("main"));
-        KeyMapping settings = key("settings", InputConstants.KEY_M, category);
+        KeyMapping.Category category = dev.darkflame.Darkflame.category;
         int unbound = InputConstants.UNKNOWN.getValue();
         KeyMapping toggle = key("toggle", unbound, category);
         KeyMapping next = key("next", unbound, category);
         KeyMapping previous = key("previous", unbound, category);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (settings.consumeClick()) client.gui.setScreen(new SettingsScreen());
             while (toggle.consumeClick()) bridge.send("toggle");
             while (next.consumeClick()) bridge.send("next");
             while (previous.consumeClick()) bridge.send("prev");

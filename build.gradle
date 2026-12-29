@@ -4,7 +4,15 @@ plugins {
 
 version = project.mod_version
 group = 'dev.mediahud'
-base { archivesName = 'mediahud' }
+base { archivesName = 'darkflame' }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'darkflame-test'
+        eula = true
+    }
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"

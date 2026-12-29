@@ -1,8 +1,8 @@
-package dev.darkflame.test;
+package dev.darkside.test;
 
-import dev.darkflame.MenuScreen;
-import dev.darkflame.atmosphere.Atmosphere;
-import dev.darkflame.atmosphere.AtmosphereScreen;
+import dev.darkside.MenuScreen;
+import dev.darkside.atmosphere.Atmosphere;
+import dev.darkside.atmosphere.AtmosphereScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -35,7 +35,7 @@ public class ClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             context.takeScreenshot("atmosphere");
             context.runOnClient(client -> client.gui.setScreen(
-                    dev.darkflame.Darkflame.MODULES.get(0).settingsScreen()));
+                    dev.darkside.Darkside.MODULES.get(0).settingsScreen()));
             context.waitTicks(5);
             context.takeScreenshot("media");
             context.runOnClient(client -> client.gui.setScreen(null));

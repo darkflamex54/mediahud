@@ -1,6 +1,6 @@
-package dev.darkflame.mixin;
+package dev.darkside.mixin;
 
-import dev.darkflame.atmosphere.Atmosphere;
+import dev.darkside.atmosphere.Atmosphere;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,19 +11,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Level.class)
 public class LevelWeatherMixin {
     @Inject(method = "getRainLevel", at = @At("HEAD"), cancellable = true)
-    private void darkflame$rain(float delta, CallbackInfoReturnable<Float> info) {
+    private void darkside$rain(float delta, CallbackInfoReturnable<Float> info) {
         int weather = Atmosphere.settings.weather;
         // Only the client's copy of the world; a singleplayer server is left alone.
-        if (weather != 0 && darkflame$applies()) info.setReturnValue(weather == 1 ? 0f : 1f);
+        if (weather != 0 && darkside$applies()) info.setReturnValue(weather == 1 ? 0f : 1f);
     }
 
     @Inject(method = "getThunderLevel", at = @At("HEAD"), cancellable = true)
-    private void darkflame$thunder(float delta, CallbackInfoReturnable<Float> info) {
+    private void darkside$thunder(float delta, CallbackInfoReturnable<Float> info) {
         int weather = Atmosphere.settings.weather;
-        if (weather != 0 && darkflame$applies()) info.setReturnValue(weather == 3 ? 1f : 0f);
+        if (weather != 0 && darkside$applies()) info.setReturnValue(weather == 3 ? 1f : 0f);
     }
 
-    private boolean darkflame$applies() {
+    private boolean darkside$applies() {
         Level level = (Level) (Object) this;
         return level instanceof ClientLevel && level.canHaveWeather();
     }

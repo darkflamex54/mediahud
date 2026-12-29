@@ -1,4 +1,4 @@
-package dev.darkflame;
+package dev.darkside;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -8,13 +8,13 @@ import net.minecraft.network.chat.Component;
 /** The main menu: one button per module. */
 public final class MenuScreen extends Screen {
     public MenuScreen() {
-        super(Component.literal("Darkflame"));
+        super(Component.literal("Darkside"));
     }
 
     @Override
     protected void init() {
         int y = this.height / 2 - 30;
-        for (Module module : Darkflame.MODULES) {
+        for (Module module : Darkside.MODULES) {
             addRenderableWidget(Button.builder(Component.literal(module.name()),
                     b -> minecraft.gui.setScreen(module.settingsScreen()))
                     .bounds(this.width / 2 - 80, y, 160, 20).build());
@@ -27,7 +27,7 @@ public final class MenuScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.centeredText(this.font, "Darkflame", this.width / 2, this.height / 2 - 48, 0xFFFFFFFF);
+        graphics.centeredText(this.font, "Darkside", this.width / 2, this.height / 2 - 48, 0xFFFFFFFF);
     }
 
     @Override

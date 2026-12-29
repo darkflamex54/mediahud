@@ -1,7 +1,7 @@
-package dev.darkflame.atmosphere;
+package dev.darkside.atmosphere;
 
 import com.google.gson.Gson;
-import dev.darkflame.Module;
+import dev.darkside.Module;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -22,7 +22,7 @@ public final class Atmosphere implements Module {
     public static Settings settings = new Settings();
 
     private static Path file() {
-        return FabricLoader.getInstance().getConfigDir().resolve("darkflame-atmosphere.json");
+        return FabricLoader.getInstance().getConfigDir().resolve("darkside-atmosphere.json");
     }
 
     @Override
@@ -42,7 +42,7 @@ public final class Atmosphere implements Module {
                 }
             }
         } catch (Exception e) {
-            System.err.println("[darkflame] Could not read time and weather settings: " + e);
+            System.err.println("[darkside] Could not read time and weather settings: " + e);
         }
     }
 
@@ -50,7 +50,7 @@ public final class Atmosphere implements Module {
         try {
             Files.writeString(file(), new Gson().toJson(settings));
         } catch (Exception e) {
-            System.err.println("[darkflame] Could not save time and weather settings: " + e);
+            System.err.println("[darkside] Could not save time and weather settings: " + e);
         }
     }
 

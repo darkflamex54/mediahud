@@ -4,12 +4,12 @@ plugins {
 
 version = project.mod_version
 group = 'dev.mediahud'
-base { archivesName = 'darkflame' }
+base { archivesName = 'darkside' }
 
 fabricApi {
     configureTests {
         createSourceSet = true
-        modId = 'darkflame-test'
+        modId = 'darkside-test'
         eula = true
     }
 }

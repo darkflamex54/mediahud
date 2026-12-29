@@ -1,6 +1,6 @@
-package dev.darkflame.mixin;
+package dev.darkside.mixin;
 
-import dev.darkflame.atmosphere.Atmosphere;
+import dev.darkside.atmosphere.Atmosphere;
 import net.minecraft.client.ClientClockManager;
 import net.minecraft.core.Holder;
 import net.minecraft.world.clock.WorldClock;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ClientClockManager.class)
 public class ClientClockManagerMixin {
     @Inject(method = "getTotalTicks", at = @At("RETURN"), cancellable = true)
-    private void darkflame$time(Holder<WorldClock> clock, CallbackInfoReturnable<Long> info) {
+    private void darkside$time(Holder<WorldClock> clock, CallbackInfoReturnable<Long> info) {
         int time = Atmosphere.settings.time;
         if (time < 0 || !clock.is(WorldClocks.OVERWORLD)) return;
         // Keep the server's day number so the moon phase stays right.

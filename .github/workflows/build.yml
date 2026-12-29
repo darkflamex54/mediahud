@@ -13,7 +13,7 @@ jobs:
         with: { gradle-version: '9.8.0' }
       - run: gradle build -x runGameTest -x runClientGameTest --stacktrace
       - uses: actions/upload-artifact@v4
-        with: { name: darkflame-jar, path: 'build/libs/*.jar' }
+        with: { name: darkside-jar, path: 'build/libs/*.jar' }
       - name: Start the game and test it
         run: xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest
   test-windows-helper:

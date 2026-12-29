@@ -1,6 +1,6 @@
-package dev.darkflame.atmosphere;
+package dev.darkside.atmosphere;
 
-import dev.darkflame.MenuScreen;
+import dev.darkside.MenuScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;

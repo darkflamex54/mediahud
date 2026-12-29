@@ -11,7 +11,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
-public final class MediaHud implements dev.darkflame.Module {
+public final class MediaHud implements dev.darkside.Module {
     static Config config;
     static final MediaBridge bridge = new MediaBridge();
     static final LyricsService lyrics = new LyricsService();
@@ -33,7 +33,7 @@ public final class MediaHud implements dev.darkflame.Module {
         config = Config.load();
         bridge.start(Config.SOURCES[config.source]);
 
-        KeyMapping.Category category = dev.darkflame.Darkflame.category;
+        KeyMapping.Category category = dev.darkside.Darkside.category;
         int unbound = InputConstants.UNKNOWN.getValue();
         KeyMapping toggle = key("toggle", unbound, category);
         KeyMapping next = key("next", unbound, category);

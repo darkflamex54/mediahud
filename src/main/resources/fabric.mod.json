@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "darkflame",
+  "id": "darkside",
   "version": "${version}",
-  "name": "Darkflame",
+  "name": "Darkside",
   "description": "Media player with lyrics, plus client-side time and weather.",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.darkflame.Darkflame"
+      "dev.darkside.Darkside"
     ]
   },
   "depends": {
@@ -17,6 +17,6 @@
     "fabric-api": "*"
   },
   "mixins": [
-    "darkflame.mixins.json"
+    "darkside.mixins.json"
   ]
 }

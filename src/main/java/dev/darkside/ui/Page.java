@@ -58,6 +58,17 @@ public final class Page {
         cell++;
     }
 
+    /** A full-width row split into equal buttons. */
+    public void buttonRow(String[] labels, Runnable[] actions) {
+        newRow();
+        int each = (width - GAP * (labels.length - 1)) / labels.length;
+        for (int i = 0; i < labels.length; i++) {
+            String label = labels[i];
+            add.accept(new Button(x + i * (each + GAP), nextY(), each, HEIGHT, () -> label, () -> false, actions[i]));
+        }
+        cell += 2;
+    }
+
     public void rebuild() {
         rebuild.run();
     }

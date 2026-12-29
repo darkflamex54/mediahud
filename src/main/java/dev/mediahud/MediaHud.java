@@ -45,8 +45,8 @@ public final class MediaHud implements dev.darkside.Module {
         page.toggle("Progress bar", () -> config.showProgress, v -> config.showProgress = v);
         page.toggle("Source name", () -> config.showSource, v -> config.showSource = v);
         page.toggle("Hide paused", () -> config.hideWhenPaused, v -> config.hideWhenPaused = v);
-        page.button(() -> "Previous track", () -> bridge.send("prev"));
-        page.button(() -> "Play / Pause", () -> bridge.send("toggle"));
+        page.buttonRow(new String[]{"Previous", "Play / Pause", "Next"},
+                new Runnable[]{() -> bridge.send("prev"), () -> bridge.send("toggle"), () -> bridge.send("next")});
     }
 
     @Override

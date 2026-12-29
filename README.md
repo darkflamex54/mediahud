@@ -2,6 +2,7 @@
 
 Press **M** in game for the menu.
 
+- **Player Size**: draws your own player bigger or smaller. Hitbox and camera stay the same.
 - **Media Player** (Windows only): shows what is playing, with synced lyrics from lrclib.net.
 - **Time & Weather**: changes what your game shows. The server is not affected.
 

@@ -1,7 +1,7 @@
 name: Build mod
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,6 +16,13 @@ jobs:
         with: { name: darkside-jar, path: 'build/libs/*.jar' }
       - name: Start the game and test it
         run: xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest
+      - name: Save screenshots
+        if: always()
+        run: |
+          git fetch -q --depth 1 origin ci-screenshots && git worktree add -q /tmp/shots FETCH_HEAD || exit 0
+          rm -f /tmp/shots/*.png
+          find . -path '*screenshots*' -name '*.png' -exec cp {} /tmp/shots/ \;
+          cd /tmp/shots && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm screenshots && git push -q origin HEAD:refs/heads/ci-screenshots
   test-windows-helper:
     runs-on: windows-latest
     steps:

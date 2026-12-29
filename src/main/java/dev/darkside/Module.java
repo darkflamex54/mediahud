@@ -1,6 +1,6 @@
 package dev.darkside;
 
-import net.minecraft.client.gui.screens.Screen;
+import dev.darkside.ui.Page;
 
 /** A feature of the mod. To add one, implement this and list it in Darkside.MODULES. */
 public interface Module {
@@ -8,5 +8,9 @@ public interface Module {
 
     default void init() {}
 
-    Screen settingsScreen();
+    /** Add this module's controls to the menu. */
+    void build(Page page);
+
+    /** Called when the menu closes or switches away. */
+    default void save() {}
 }

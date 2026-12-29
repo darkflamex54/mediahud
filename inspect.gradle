@@ -1,0 +1,7 @@
+allprojects {
+    afterEvaluate {
+        tasks.register('printClasspath') {
+            doLast { sourceSets.main.compileClasspath.files.each { println "CP:" + it } }
+        }
+    }
+}

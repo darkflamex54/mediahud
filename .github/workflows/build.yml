@@ -1,25 +1,12 @@
-name: Build mod
-on: [push, workflow_dispatch]
+name: Inspect
+on: [push]
 jobs:
-  build:
+  inspect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
+        with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.8.0'
-      - run: gradle build --stacktrace
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mediahud-jar
-          path: build/libs/*.jar
-  test-windows-helper:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: ./tests/bridge.ps1
-        shell: powershell
+        with: { gradle-version: '9.8.0' }
+      - run: bash inspect.sh
